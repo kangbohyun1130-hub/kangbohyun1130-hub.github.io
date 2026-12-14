@@ -9,7 +9,7 @@ const tx = (o, k) => EN && o[k + '_en'] ? o[k + '_en'] : o[k];
 const RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const cv = $('gc'), wrap = $('g3');
 
-const ORDER = [['fu', 'gen'], ['cat', 'fam'], ['kk', 'circle'], ['yt', 'joker'], ['venus', 'copycat'], ['inter', 'redp'], ['stake', 'shaman'], ['butt', 'arch']];
+const ORDER = [['fu', 'gen'], ['cat', 'fam'], ['kk', 'circle'], ['yt', 'joker'], ['venus', 'inter'], ['redp', 'arch'], ['stake', 'shaman'], ['butt', null]];
 const GAP = 4.6, W = 6.4, H = 4.2, EYE = 1.62, START = 3.2;
 const LEN = ORDER.length * GAP + 6;
 const ZEND = -LEN;
@@ -161,7 +161,7 @@ $('gPrev').addEventListener('click', () => goTo(focus < 0 ? works.length - 1 : f
 let shown = -2;
 function show(i) {
   if (i === shown) return; shown = i;
-  if (i < 0) { $('giK').textContent = T('입구', 'Entrance'); $('giT').textContent = T('작품 17점', 'Seventeen works'); $('giP').textContent = T('복도 끝에서 빨강이 쌓이고 있다. 작품을 누르면 그 앞으로 간다.', 'At the end of the corridor, red is accumulating. Click a work to stand before it.'); $('giA').textContent = ''; $('giA').removeAttribute('href'); return; }
+  if (i < 0) { $('giK').textContent = T('입구', 'Entrance'); $('giT').textContent = T(`작품 ${works.length}점`, `${works.length} works`); $('giP').textContent = T('복도 끝에서 빨강이 쌓이고 있다. 작품을 누르면 그 앞으로 간다.', 'At the end of the corridor, red is accumulating. Click a work to stand before it.'); $('giA').textContent = ''; $('giA').removeAttribute('href'); return; }
   const w = works[i].info;
   $('giK').textContent = `${i + 1} / ${works.length} · ${tx(w, 'd') || w.d}`;
   $('giT').textContent = tx(w, 't');
@@ -210,7 +210,7 @@ function loop() {
   const D = await fetch(ROOT + 'data/works.json').then(r => r.json());
   const all = [...D.works, ...D.inst], by = Object.fromEntries(all.map(w => [w.id, w]));
   by.stake.vw = 640; by.stake.vh = 800;
-  ORDER.forEach(([l, r], i) => { const z = START - 3.4 - i * GAP; place(by[l], -1, z); place(by[r], 1, z); });
+  ORDER.forEach(([l, r], i) => { const z = START - 3.4 - i * GAP; if (l) place(by[l], -1, z); if (r) place(by[r], 1, z); });
   const red = { ...by.red, v: 'vid/red_canvas.mp4', vw: 1, vh: 1 }; place(red, 0, ZEND);
   // 입구 벽 글
   entry.material.map = canvasTex(1600, 1050, (g, w, h) => {
