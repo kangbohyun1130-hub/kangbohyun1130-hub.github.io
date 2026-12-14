@@ -569,3 +569,4 @@ html.os-mode{overflow:hidden}html.os-mode .c{display:none}
 .os-tasks{display:flex;gap:4px;flex:1;overflow-x:auto}.os-tb{height:34px;padding:0 12px;border:0;border-bottom:2px solid var(--sun);background:rgba(255,255,255,.08);color:#fff;border-radius:4px 4px 0 0;white-space:nowrap}
 .os-off{height:34px;padding:0 12px;border:1px solid #555;border-radius:999px;background:none;color:#fff}.os-clock{font:600 13px/1 var(--wide);min-width:44px;text-align:right}
 @media (max-width:700px){.os-win{left:6px!important;width:calc(100vw - 12px);height:70vh}.os-off{font-size:11px}}
+.ab.nophoto{grid-template-columns:minmax(0,1fr);max-width:980px}
