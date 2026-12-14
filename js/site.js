@@ -53,26 +53,43 @@ if(hv){const hc=$('hc');
   const tick=()=>{if(hv.duration)hc.textContent=Math.min(200,Math.floor(hv.currentTime/hv.duration*200)+1);requestAnimationFrame(tick)};tick()}}
 
 /* ── 데이터 */
-const NEED={works:['works','platform'],registered:['works'],platform:['platform','folders'],'virtual-artists':['artists'],archive:['archive','episodes','abstract','folders','films'],red:['red'],writing:['compare'],about:['timeline']};
+const NEED={works:['works','platform','folders','films','episodes','abstract','artists'],registered:['works'],platform:['platform','folders'],'virtual-artists':['artists'],archive:['archive','episodes','abstract','folders','films'],red:['red'],writing:['compare'],about:['timeline']};
 const files=NEED[PAGE]||[];
 if(files.length)Promise.all(files.map(f=>fetch(src(`data/${f}.json`)).then(r=>r.json()))).then(a=>{const D={};files.forEach((f,i)=>D[f]=a[i]);boot(D)}).catch(e=>console.error('data',e));
 else boot({});
 
 function boot(D){
- /* 작업 목록 */
- if($('wg')){const W=D.works;const P=D.platform;
-  const items=[...W.inst.map(x=>({...x,grp:'inst'})),...W.works.map(x=>({...x,grp:x.k})),{f:'img/w11_enzo.jpg',t:'가상의 작가 — 엔조 벨리니 · 루나 레오폴드',t_en:'Virtual artists — Enzo Bellini · Luna Leopold',d:'2023.6 – 2024.2',grp:'2023',case:'virtual-artists',p:'ChatGPT가 쓴 작가와 프롬프트, 99점.',p_en:'Artists and prompts written by ChatGPT. 99 works.'},
-   ...P.filter(p=>p.g==='series').map(p=>({f:p.f,t:p.t+' — '+p.w,d:p.d,grp:'2023',case:'platform',p:'플랫폼 연작 · '+p.w,p_en:'Platform series · '+p.w})),
-   {f:'img/w26_ep25.jpg',t:'에피소드 연작 Ep.1–25',t_en:'Episodes Ep.1–25',d:'2023.4 – 6',grp:'2023',case:'archive',p:'이미지 75점과 시.',p_en:'75 images with poems.'}];
-  const G=[['all','전체','All'],['inst','설치','Installations'],['reg','저작권 등록','Registered'],['2024','2024','2024'],['2023','2023','2023'],['film','영상·텍스트','Film · text']];
-  $('wf').innerHTML=G.map((g,i)=>`<button class="chip" type="button" data-g="${g[0]}" aria-pressed="${i===0}">${T(g[1],g[2])}</button>`).join('');
-  const show=g=>{const L=items.filter(x=>g==='all'||x.grp===g||(g==='film'&&x.grp==='text')||(g==='2024'&&(x.grp==='reg')));
-   $('wg').innerHTML=L.map(x=>{const h=`<div class="im"><img src="${src(x.f)}" alt="" loading="lazy"></div><div class="t"><h3>${esc(tx(x,'t'))}</h3><time>${esc(tx(x,'d')||x.d)}</time></div><p>${esc(tx(x,'p'))}</p>`;
-    return x.case?`<a class="wcard" href="${x.case}.html${x.id&&x.k==='inst'?'#'+x.id:''}">${h}</a>`:`<button class="wcard" type="button" data-f="${esc(src(x.f))}" data-t="${esc(tx(x,'t'))}" data-p="${esc(tx(x,'m')+'. '+tx(x,'p'))}">${h}</button>`}).join('');
-   [...$('wf').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===g))};
-  $('wf').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.g)});
-  $('wg').addEventListener('click',e=>{const b=e.target.closest('button.wcard');if(b)open(b.dataset.f,b.dataset.t,b.dataset.p)});
-  show('all')}
+ /* 작업 목록: 연작별로 나눈 전체 목록 */
+ if($('series')){const W=D.works,by=Object.fromEntries([...W.works,...W.inst].map(x=>[x.id,x]));
+  const it=(x,o={})=>({f:x.f,t:tx(x,'t'),d:tx(x,'d')||x.d,p:tx(x,'p')||tx(x,'c')||'',...o});
+  const NEWX=['ㄲ','符','Gen Human v1','가족 추상','사진(고양이)','빨강 해체 (강보현의 빨강)'];
+  const S=[
+   {id:'inst',n:['설치 구상','Installations'],per:'2024 → 2026.11',y:[2024.6,2026.95],note:['컨퍼런스 전후의 스케치를 2026년 11월에 3D로 렌더했다.','Sketches from around the 2024 conference, rendered in 3D in November 2026.'],link:'installations.html',items:W.inst.map(x=>it(x,{href:'installations.html#'+x.id}))},
+   {id:'red',n:['빨강','Red'],per:'2024.2 – 9',y:[2024.1,2024.75],note:['200번 생성한 빨강, 그리고 100장을 겹친 빨강.','Red generated two hundred times; then one hundred reds overlaid.'],link:'red.html',items:['red','redp'].map(k=>it(by[k],{href:'red.html'}))},
+   {id:'reg',n:['저작권 등록 편집저작물','Registered compilations'],per:'2024.1 – 3',y:[2024.0,2024.25],note:['등록할 수 없다는 답을 지나 편집저작물로 등록한 네 점.','Four works registered as compilations after a refusal.'],link:'registered.html',items:['fu','gen','cat','fam'].map(k=>it(by[k],{href:'registered.html'}))},
+   {id:'solo',n:['단독 작업','Single works'],per:'2023.12 – 2024',y:[2023.92,2024.6],note:['연작에 묶이지 않은 한 점들. 조커의 〈사진〉, ㄲ, 원, 인터미디어, 현대 비너스.','Works that stand alone: the Joker Photo, ㄲ, the circle, the intermedia piece, the modern Venus.'],items:['joker','kk','circle','inter','venus'].map(k=>it(by[k],{m:tx(by[k],'m')}))},
+   {id:'new',n:['new 폴더의 실험','Experiments in the new folder'],per:'2023.12 – 2024.1',y:[2023.92,2024.08],note:['등록 작업과 같은 폴더에 남은 실험. 오감 연작, new1–4, 성공팔이.','Experiments left in the same folder as the registered works: the five senses, new1–4, Selling Success.'],items:D.folders.new.items.filter(x=>!x.link&&!NEWX.includes(x.t)).map(x=>it(x))},
+   {id:'film',n:['영상','Films'],per:'2024.1',y:[2024.0,2024.08],note:['한 달 동안 네 편.','Four films in one month.'],link:'archive.html#films',items:D.films.map(x=>it(x,{p:tx(x,'c'),href:'archive.html#films'}))},
+   {id:'platform',n:['플랫폼 연작','Platform series'],per:'2023.9 – 11',y:[2023.69,2023.86],note:['웹사이트 화면 위에 인물과 한 단어. 바로가기로 연다.','A figure and one word over a website screen, opened by shortcut.'],link:'platform.html',items:D.platform.map(x=>({f:x.f,t:`${x.t} — ${x.w}`,d:x.d,p:tx(x,'note'),href:'platform.html#'+(x.g==='series'?x.k:'opensea')}))},
+   {id:'howto',n:['How to 연작','How to series'],per:'2023.9 – 12',y:[2023.68,2023.95],note:['\'그리는 법\'을 말하는 제목, 글자로 짜인 화면.','Titles that promise a "how to", screens woven from letters.'],items:D.folders.old.items.filter(x=>!x.link).map(x=>it(x))},
+   {id:'exh',n:['기획전 출품','Exhibition'],per:'2023.7',y:[2023.5,2023.58],note:['협회의 기획전에 걸린 한 점.','One work on the wall of an association\'s exhibition.'],link:'archive.html#origin',items:[{f:'img/w13_exhibit.jpg',t:T('전시장의 출품작','On the wall'),d:'2023.7',href:'archive.html#origin'},{f:'img/w24_tree.jpg',t:T('원본 이미지','The original'),d:'2023.7',href:'archive.html#origin'}]},
+   {id:'va',n:['가상의 작가','Virtual artists'],per:'2023.6 – 2024.2',y:[2023.42,2024.15],note:['ChatGPT가 쓴 두 작가, 99점.','Two artists written by ChatGPT, 99 works.'],link:'virtual-artists.html',items:[...D.artists.enzo.slice(0,5).map(x=>({f:x.f,t:x.t,d:'Enzo Bellini',href:'virtual-artists.html'})),...D.artists.luna.slice(0,5).map(x=>({f:x.f,t:x.t,d:'Luna Leopold',href:'virtual-artists.html'}))],more:89},
+   {id:'ep',n:['에피소드 연작','Episodes'],per:'2023.4 – 6',y:[2023.25,2023.5],note:['에피소드마다 이미지 세 점과 짧은 시. 25편 75점.','Three images and a short poem per episode: 25 episodes, 75 images.'],link:'archive.html#episodes',items:D.episodes.map(e=>({f:e.items[0].f,t:`Ep.${e.n} ${e.name}`,d:'2023',href:'archive.html#episodes'}))},
+   {id:'abs',n:['추상화 컬렉션','Abstraction collection'],per:'2023.6',y:[2023.42,2023.5],note:['감정, 철학서, 클래식 곡의 제목을 붙인 추상 20점.','Twenty abstractions named after emotions, books and music.'],link:'archive.html#episodes',items:D.abstract.map(x=>({f:x.f,t:x.t,d:tx(x,'g')}))}];
+  const total=S.reduce((a,s)=>a+s.items.length+(s.more||0),0);$('wtotal').textContent=total;
+  /* 연표 막대 */
+  const Y0=2023.2,Y1=2027,X=y=>((y-Y0)/(Y1-Y0)*100).toFixed(2)+'%';
+  const yrs=[2024,2025,2026].map(y=>`<i class="gy" style="left:${X(y)}"><span>${y}</span></i>`).join('')+`<i class="gy g23" style="left:0"><span>2023</span></i><i class="gcut" style="left:${X(2024.78)}"><span>${T('2024.10 결별','2024.10 break')}</span></i>`;
+  $('gantt').innerHTML=`<div class="gaxis">${yrs}</div>`+S.map((s,i)=>`<button type="button" class="grow" data-s="${s.id}"><span class="gl">${String(i+1).padStart(2,'0')} ${esc(T(s.n[0],s.n[1]))}<small>${s.items.length+(s.more||0)}</small></span><span class="gtrack"><i style="left:${X(s.y[0])};width:calc(${X(s.y[1])} - ${X(s.y[0])})"></i></span></button>`).join('');
+  $('gantt').style.setProperty('--rows',S.length);
+  $('gantt').addEventListener('click',e=>{const b=e.target.closest('.grow');if(b)document.getElementById('s-'+b.dataset.s).scrollIntoView({behavior:smooth,block:'start'})});
+  /* 연작 */
+  $('series').innerHTML=S.map((s,i)=>`<section class="ser" id="s-${s.id}"><header><span class="n">${String(i+1).padStart(2,'0')}</span><h2>${esc(T(s.n[0],s.n[1]))}</h2><time>${s.per}</time><p>${esc(T(s.note[0],s.note[1]))}</p><span class="cnt">${s.items.length+(s.more||0)}${T('점',' works')}</span>${s.link?`<a class="btn" href="${s.link}">${T('자세히','More')} →</a>`:''}</header>
+   <div class="sg">${s.items.map((x,j)=>{const inner=`<span class="im"><img src="${src(x.f)}" alt="" loading="lazy"></span><b>${esc(x.t)}</b><time>${esc(x.d||'')}</time>`;return x.href?`<a class="sc" href="${x.href}">${inner}</a>`:`<button class="sc" type="button" data-s="${i}" data-j="${j}">${inner}</button>`}).join('')}${s.more?`<a class="sc more" href="${s.link}"><span class="im"><b>+${s.more}</b></span><b>${T('나머지 작품','The rest')}</b></a>`:''}</div></section>`).join('');
+  $('series').addEventListener('click',e=>{const b=e.target.closest('button.sc');if(!b)return;const x=S[+b.dataset.s].items[+b.dataset.j];open(src(x.f),`${x.t}${x.d?' · '+x.d:''}`,[x.m,x.p].filter(Boolean).join('\n\n'))});
+  /* 지금 보고 있는 연작 표시 */
+  const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id.slice(2);document.querySelectorAll('.grow').forEach(b=>b.classList.toggle('on',b.dataset.s===id))}}),{rootMargin:'-40% 0px -55% 0px'});
+  document.querySelectorAll('.ser').forEach(x=>so.observe(x))}
 
  /* 저작권 등록 4점 */
  if($('regw')){$('regw').innerHTML=D.works.works.filter(x=>x.k==='reg').map((x,i)=>`<article class="work split${i%2?' rev':''}"><figure><img src="${src(x.f)}" alt="${esc(tx(x,'t'))}" loading="lazy" style="cursor:zoom-in" data-i="${i}"></figure><div><span class="reg">${T('등록','Registered')} ${esc(x.r)}</span><h3>${esc(tx(x,'t'))}</h3><div class="m">${esc(tx(x,'m'))}</div><p class="txt">${esc(tx(x,'p'))}</p></div></article>`).join('');
@@ -169,10 +186,31 @@ function boot(D){
   const col=(c,cls,l)=>`<div class="${cls}" data-l="${esc(l)}"><p>${esc(EN?c[1]:c[0])}</p><small class="s">${esc(c[2])}</small></div>`;
   $('tri').insertAdjacentHTML('beforeend',D.compare.map(r=>`<div class="kk">${esc(tx(r,'k'))}</div>${col(r.a,'x',lab[0])}${col(r.b,'y',lab[1])}${col(r.c,'z',lab[2])}`).join(''))}
 
- /* 노트 지도 */
- if($('map')){const chip=x=>`<div class="ch"><time>${esc(x[0])}</time><b>${esc(EN?x[2]:x[1])}</b>${(EN?x[4]:x[3]).trim()?`<span>${esc(EN?x[4]:x[3])}</span>`:''}</div>`;
-  const lane=(a,n)=>a.length?`<span class="lane">${n}</span>`+a.map(chip).join(''):'';
-  $('map').insertAdjacentHTML('beforeend',D.timeline.map(r=>r.cut?`<div class="cut">${esc(tx(r,'cut'))}</div>`:`<div class="per">${esc(tx(r,'t'))}</div><div class="cell a">${lane(r.a,T('미드저니에서 비평까지','From Midjourney to critique'))}</div><div class="cell">${lane(r.b,T('같은 시기의 생성형 AI 예술','Generative AI art, same years'))}</div><div class="cell">${lane(r.c,T('축과 계보','Axes and lineage'))}</div>`).join(''))}
+ /* 두 갈래: 작업의 흐름과 같은 시기 생성형 AI 예술 */
+ if($('duo')){const duo=$('duo'),ev=(x,cls)=>`<div class="dev ${cls}"><time>${esc(x[0])}</time><b>${esc(EN?x[2]:x[1])}</b>${(EN?x[4]:x[3]).trim()?`<p>${esc(EN?x[4]:x[3])}</p>`:''}</div>`;
+  const lin=c=>c.length?`<div class="dlin"><span>${T('계보','Lineage')}</span>${c.map(x=>`<em title="${esc(EN?x[4]:x[3])}">${esc(EN?x[2]:x[1])}</em>`).join('')}</div>`:'';
+  let after=false;
+  duo.insertAdjacentHTML('beforeend',D.timeline.map((r,i)=>{if(r.cut){after=true;return `<div class="dcut" id="dcut"><span>${esc(tx(r,'cut'))}</span></div>`}
+   return `<div class="drow${after?' post':''}" data-i="${i}"><div class="dcol a" data-l="${T('강보현','Kang Bohyun')}">${r.a.map(x=>ev(x,'a')).join('')}${lin(r.c)}</div><div class="dper"><span>${esc(tx(r,'t'))}</span></div><div class="dcol b" data-l="${T('같은 시기','Same years')}">${r.b.length?r.b.map(x=>ev(x,'b')).join(''):`<div class="dnone">—</div>`}</div></div>`}).join(''));
+  const svg=$('duoSvg'),NS='http://www.w3.org/2000/svg';let pr,pg,len1=0,len2=0;
+  const draw=()=>{const W=duo.clientWidth,H=duo.scrollHeight,mid=duo.querySelector('.dper');if(!mid||innerWidth<760){svg.innerHTML='';return}
+   const m=mid.getBoundingClientRect(),d=duo.getBoundingClientRect(),cx=m.left-d.left+m.width/2,cut=$('dcut'),cy=cut.offsetTop+cut.offsetHeight/2,top=duo.querySelector('.drow').offsetTop;
+   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('width',W);svg.setAttribute('height',H);
+   const rx=cx-9,gx=cx+9,far=8;
+   svg.innerHTML=`<path class="lg" d="M${gx} ${top} L${gx} ${H-20}"/><path class="lr" d="M${rx} ${top} L${rx} ${cy-24} C${rx} ${cy+50},${far} ${cy-10},${far} ${cy+70} L${far} ${H-20}"/>`;
+   pg=svg.querySelector('.lg');pr=svg.querySelector('.lr');len1=pr.getTotalLength();len2=pg.getTotalLength();
+   [pr,pg].forEach((p,j)=>{const L=j?len2:len1;p.style.strokeDasharray=L;});
+   duo.querySelectorAll('.drow').forEach(r=>{const y=r.offsetTop+28,post=r.classList.contains('post');
+    if(r.querySelector('.dev.a')){const c=document.createElementNS(NS,'circle');c.setAttribute('cx',post?far:rx);c.setAttribute('cy',y);c.setAttribute('r',5);c.setAttribute('class','pr');svg.appendChild(c)}
+    if(r.querySelector('.dev.b')){const c=document.createElementNS(NS,'circle');c.setAttribute('cx',gx);c.setAttribute('cy',y);c.setAttribute('r',4);c.setAttribute('class','pg');svg.appendChild(c)}});
+   prog()};
+  const prog=()=>{if(!pr)return;const r=duo.getBoundingClientRect(),k=RM?1:cl((innerHeight*.75-r.top)/r.height,0,1);pr.style.strokeDashoffset=len1*(1-k);pg.style.strokeDashoffset=len2*(1-k)};
+  addEventListener('scroll',prog,{passive:true});let dt=0;addEventListener('resize',()=>{clearTimeout(dt);dt=setTimeout(draw,150)});
+  draw();document.fonts&&document.fonts.ready.then(draw);addEventListener('load',draw);
+  duo.addEventListener('pointerover',e=>{const r=e.target.closest('.drow');duo.querySelectorAll('.drow').forEach(x=>x.classList.toggle('on',x===r));duo.classList.toggle('hl',!!r)});
+  duo.addEventListener('pointerleave',()=>{duo.classList.remove('hl')});
+  $('duoF').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=b.dataset.f;duo.classList.toggle('only-a',f==='a');duo.classList.toggle('only-b',f==='b');[...$('duoF').children].forEach(x=>x.setAttribute('aria-pressed',x===b))})}
+
 }
 
 /* ── 프롬프트 조합기 */
