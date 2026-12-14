@@ -132,7 +132,7 @@ function shamanModel(info, x, z) {
   add(new THREE.CylinderGeometry(1.5, 1.5, .02, 48), new THREE.MeshLambertMaterial({ map: mat }), 0, .011, 0, 0, 0, g);
   [0, 2.1, 4.2].forEach(a => add(new THREE.BoxGeometry(.36, .62, .34), lam(0x161514), Math.sin(a) * 1.85, .31, Math.cos(a) * 1.85, a, 0, g));
   add(new THREE.CylinderGeometry(.03, .03, 1.2, 8), lam(0x222222), 0, .6, -1.85, 0, 0, g);
-  const mon = loader.load(ROOT + 'img/s4_monitor.jpg', t => { t.colorSpace = THREE.SRGBColorSpace; });
+  const mon = loader.load(ROOT + 'img/shv3_18.jpg', t => { t.colorSpace = THREE.SRGBColorSpace; });
   add(new THREE.BoxGeometry(1.05, .62, .05), lam(0x0e0e0e), 0, 1.45, -1.87, 0, 0, g);
   add(new THREE.PlaneGeometry(.98, .56), new THREE.MeshBasicMaterial({ map: mon, toneMapped: false }), 0, 1.45, -1.84, 0, 0, g);
   const vinyl = new THREE.MeshPhongMaterial({ color: 0xff2a1a, transparent: true, opacity: .75, shininess: 120 });
@@ -263,7 +263,7 @@ function loop() {
   hang({ ...by.red, v: 'vid/red_canvas.mp4' }, -1.3, -3 * RL + .14, 0, { maxH: 2.7, maxW: 2.7, y: 1.85, vw: 1, vh: 1 });
   // 방 4: 설치 네 점
   stakeModel(by.stake, -W / 2 + .9, zr(3, 3)); shamanModel(by.shaman, -.4, zr(3, 5.2)); buttModel(by.butt, W / 2 - 1.1, zr(3, 7.4));
-  hang({ ...by.shaman, f: 'img/s1_wide.jpg' }, L, zr(3, 9.3), RY_L, { maxW: 2.2 });
+  hang({ ...by.shaman, v: 'vid/shaman.mp4' }, L, zr(3, 9.3), RY_L, { maxW: 2.4, vw: 16, vh: 9 });
   archModel(by.arch, 0, ZEND);
   // 입구의 벽과 첫 방의 이름
   entry.material.map = canvasTex(1600, 1050, (g, w, h) => {
