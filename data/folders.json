@@ -1,0 +1,236 @@
+{
+"old": {
+"label": "old",
+"range": "2023.9 – 2023.12",
+"note": "플랫폼 연작과 'How to' 연작. 그림 옆에 바로가기(.lnk) 파일이 함께 남아 있다.",
+"items": [
+{
+"f": "img/w20_howto.jpg",
+"t": "How to be an artist",
+"d": "2023.9.6",
+"c": "무지개 물감 줄무늬와 'Text'. 오른쪽 면은 작은 글자로 짜인 질감이다.",
+"c_en": "Rainbow paint strokes and \"Text\". The right half is a texture woven from tiny letters.",
+"t_en": "How to be an artist"
+},
+{
+"f": "img/misc/m05.jpg",
+"t": "How to draw a landscape",
+"d": "2023.9.10",
+"c": "풍경 대신 글자의 결로 채운 화면.",
+"c_en": "A landscape replaced by the grain of letters.",
+"t_en": "How to draw a landscape"
+},
+{
+"f": "img/misc/m06.jpg",
+"t": "How to draw abstractions",
+"d": "2023.9",
+"c": "'추상화 그리는 법'을 글자 질감으로 덮었다.",
+"c_en": "\"How to draw abstractions\", covered in a texture of letters.",
+"t_en": "How to draw abstractions"
+},
+{
+"f": "img/misc/m07.jpg",
+"t": "Best AI Picture",
+"d": "2023.9.10",
+"c": "'최고의 AI 그림'이라는 제목과 회색 글자 면.",
+"c_en": "The title \"best AI picture\" over a grey field of letters.",
+"t_en": "Best AI Picture"
+},
+{
+"f": "img/misc/m09.jpg",
+"t": "ㄱㄹ1",
+"d": "2023.10.10",
+"c": "분홍 글자가 줄지어 짜인 면.",
+"c_en": "A field woven from rows of pink letters.",
+"t_en": "ㄱㄹ1"
+},
+{
+"f": "img/misc/m08.jpg",
+"t": "bear",
+"d": "2023.10.18",
+"c": "보라 단색 위 글자 질감.",
+"c_en": "A letter texture over flat violet.",
+"t_en": "bear"
+},
+{
+"f": "img/misc/m04.jpg",
+"t": "How to draw flowers (2)",
+"d": "2023.12.12",
+"c": "꽃 대신 글자의 결.",
+"c_en": "The grain of letters in place of flowers.",
+"t_en": "How to draw flowers (2)"
+},
+{
+"f": "img/plat/opensea.jpg",
+"t": "OpenSea · ChatGPT · Instagram · YouTube",
+"d": "2023.9.9–11.8",
+"c": "플랫폼 연작 6점. 케이스 페이지의 바탕화면에서 바로가기를 눌러 열어 보세요.",
+"link": "platform.html",
+"c_en": "The platform series, six works. Open them from the desktop on its case page.",
+"t_en": "OpenSea · ChatGPT · Instagram · YouTube"
+}
+],
+"note_en": "The platform series and the \"How to\" series. Shortcut (.lnk) files still sit next to the images."
+},
+"new": {
+"label": "new",
+"range": "2023.12 – 2024.2",
+"note": "저작권 등록 4점과 실험들이 한 폴더에 있다. 원본 PSD·PSB가 함께 있다.",
+"items": [
+{
+"f": "img/misc/m11.jpg",
+"t": "new1",
+"d": "2023.12.2",
+"c": "패턴이 산 모양으로 번진 어두운 화면.",
+"c_en": "A dark field where pattern spreads into a mountain.",
+"t_en": "new1"
+},
+{
+"f": "img/misc/m12.jpg",
+"t": "new2",
+"d": "2023.12.2",
+"c": "한가운데로 빨려 드는 방사형 화면.",
+"c_en": "A radial field pulled toward its centre.",
+"t_en": "new2"
+},
+{
+"f": "img/misc/m13.jpg",
+"t": "new3",
+"d": "2023.12.8",
+"c": "초록 바탕의 뼈 손과 붓, 위에 적힌 문장.",
+"c_en": "A bone hand and a brush on green, a sentence above.",
+"t_en": "new3"
+},
+{
+"f": "img/misc/m14.jpg",
+"t": "new4",
+"d": "2023.12.14",
+"c": "new3의 다른 판.",
+"c_en": "Another version of new3.",
+"t_en": "new4"
+},
+{
+"f": "img/w21_success.jpg",
+"t": "성공팔이",
+"d": "2023.12",
+"c": "참치를 다섯 조각으로 나눈 이미지.",
+"c_en": "A tuna cut into five pieces.",
+"t_en": "Selling Success"
+},
+{
+"f": "img/misc/m15.jpg",
+"t": "시각",
+"d": "2024.1.1",
+"c": "오감 연작. 픽셀 블록과 기호.",
+"c_en": "Five-senses series. Pixel blocks and signs.",
+"t_en": "Sight"
+},
+{
+"f": "img/misc/m16.jpg",
+"t": "청각",
+"d": "2024.1.1",
+"c": "오감 연작.",
+"c_en": "Five-senses series.",
+"t_en": "Hearing"
+},
+{
+"f": "img/misc/m17.jpg",
+"t": "촉각",
+"d": "2024.1.2",
+"c": "오감 연작.",
+"c_en": "Five-senses series.",
+"t_en": "Touch"
+},
+{
+"f": "img/misc/m18.jpg",
+"t": "후각",
+"d": "2024.1.2",
+"c": "오감 연작.",
+"c_en": "Five-senses series.",
+"t_en": "Smell"
+},
+{
+"f": "img/misc/m19.jpg",
+"t": "미각",
+"d": "2024.1.2",
+"c": "오감 연작.",
+"c_en": "Five-senses series.",
+"t_en": "Taste"
+},
+{
+"f": "img/misc/m20.jpg",
+"t": "도넛이 어디갔지",
+"d": "2024.1.14",
+"c": "글자 타일로 쌓은 형태.",
+"c_en": "A form stacked from letter tiles.",
+"t_en": "Where did the donut go"
+},
+{
+"f": "img/misc/m10.jpg",
+"t": "Image",
+"d": "2024.1.22",
+"c": "마주 보는 두 얼굴.",
+"c_en": "Two faces facing each other.",
+"t_en": "Image"
+},
+{
+"f": "img/w22_branding.jpg",
+"t": "퍼스널 브랜딩",
+"d": "2024.1",
+"c": "포토샵 연작.",
+"c_en": "Photoshop series.",
+"t_en": "Personal Branding"
+},
+{
+"f": "img/w05_kk.jpg",
+"t": "ㄲ",
+"d": "2024.1",
+"c": "해바라기와 글자.",
+"c_en": "A sunflower and letters.",
+"t_en": "ㄲ"
+},
+{
+"f": "img/w01_fu.jpg",
+"t": "符",
+"d": "2024.1",
+"c": "2024.3.19 등록.",
+"c_en": "Registered 2024.3.19.",
+"t_en": "符"
+},
+{
+"f": "img/w02_genhuman.jpg",
+"t": "Gen Human v1",
+"d": "2024.1",
+"c": "2024.3.19 등록.",
+"c_en": "Registered 2024.3.19.",
+"t_en": "Gen Human v1"
+},
+{
+"f": "img/w04_family.jpg",
+"t": "가족 추상",
+"d": "2024.1",
+"c": "2024.3.19 등록.",
+"c_en": "Registered 2024.3.19.",
+"t_en": "Family Abstraction"
+},
+{
+"f": "img/w03_cat.jpg",
+"t": "사진(고양이)",
+"d": "2024.1",
+"c": "2024.3.27 등록.",
+"c_en": "Registered 2024.3.27.",
+"t_en": "Photo (Cat)"
+},
+{
+"f": "img/w07_red.jpg",
+"t": "빨강 해체 (강보현의 빨강)",
+"d": "2024.2",
+"c": "아래 '빨강 해체'에서 영상과 기록을 보세요.",
+"link": "red.html",
+"c_en": "See the films and the written record on its case page.",
+"t_en": "Red Deconstruction"
+}
+],
+"note_en": "The four registered works and the experiments around them, with their PSD and PSB originals."
+}
+}

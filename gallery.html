@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko" data-root="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D 전시실 — 강보현</title>
+<meta name="description" content="브라우저에서 걷는 강보현의 3D 전시실.">
+<meta name="claude:search" content="강보현 작가의 포트폴리오 웹사이트. 검정과 빨강의 화면, 케이스 스터디, 미드저니 보관함, 3D 전시실, 비평 글로 이루어진 아티스트 사이트.">
+<meta property="og:title" content="3D 전시실 — 강보현">
+<meta property="og:description" content="브라우저에서 걷는 강보현의 3D 전시실.">
+<meta property="og:image" content="img/w07_red.jpg">
+<link rel="alternate" hreflang="en" href="en/gallery.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23B3140F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=IBM+Plex+Mono&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@300;500;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="gallery">
+<nav class="nav" id="nav" aria-label="주 메뉴">
+  <a class="mark" href="index.html">KANG BOHYUN<i>.</i></a>
+  <button class="menu" type="button" id="menu" aria-label="메뉴" aria-expanded="false">☰</button>
+  <ul><li><a href="works.html">작업</a></li><li><a href="archive.html">아카이브</a></li><li><a href="gallery.html" aria-current=page>3D 전시실</a></li><li><a href="writing.html">글</a></li><li><a href="about.html">소개</a></li></ul>
+  <a class="lang" href="en/gallery.html" hreflang="en">EN</a>
+</nav>
+<main>
+<section id="g3" style="position:relative;height:100svh;background:#000;overflow:hidden">
+  <canvas id="gc" style="display:block;width:100%;height:100%;touch-action:none" aria-label="3D 전시실"></canvas>
+  <div id="gload" style="position:absolute;inset:0;display:grid;place-items:center;background:#0a0a0a;z-index:5"><div style="text-align:center"><div class="big" style="font-size:clamp(48px,9vw,120px)" id="gpct">0%</div><p class="k" style="margin-top:14px">전시실을 짓는 중</p></div></div>
+  <div style="position:absolute;left:max(18px,4vw);top:84px;z-index:4;pointer-events:none"><h1 class="h3" style="color:#fff">3D 전시실</h1><p class="k" style="margin-top:6px;max-width:26em">끌어서 둘러보고, 스크롤·방향키·WASD로 걷는다. 작품을 누르면 그 앞으로 간다.</p></div>
+  <div id="ginfo" style="position:absolute;left:max(18px,4vw);bottom:28px;z-index:4;max-width:min(440px,calc(100% - 140px));background:rgba(10,10,10,.86);padding:18px 20px;border-left:2px solid var(--sun)" aria-live="polite"><div class="k" id="giK"></div><h2 class="h3" id="giT" style="margin:6px 0 8px;font-size:22px"></h2><p id="giP" style="font-size:14px;line-height:1.7;color:#cfc9bd"></p><a id="giA" class="k" style="display:inline-block;margin-top:10px;color:var(--sun)" href="#"></a></div>
+  <div style="position:absolute;right:max(18px,4vw);bottom:28px;z-index:4;display:flex;gap:8px"><button class="round" type="button" id="gPrev" aria-label="이전 작품" style="background:#0a0a0a">←</button><button class="round" type="button" id="gNext" aria-label="다음 작품" style="background:#0a0a0a">→</button></div>
+</section>
+</main>
+<footer>
+  <div class="word">KANG BOHYUN</div>
+  <nav aria-label="바닥 메뉴"><a href="works.html">작업</a><a href="archive.html">아카이브</a><a href="gallery.html">3D 전시실</a><a href="writing.html">글</a><a href="about.html">소개</a></nav>
+  <span>© 2026 강보현. 모든 작품 이미지의 권리는 작가에게 있다.</span>
+</footer>
+<dialog id="lb" aria-label="크게 보기"><div class="lb"><button class="x" type="button" id="lbX" aria-label="닫기">✕</button><img id="lbI" alt=""><h3 id="lbT"></h3><p id="lbP"></p></div></dialog>
+<div class="sun" id="sun" aria-hidden="true"></div>
+<script src="js/site.js"></script><script type="importmap">{"imports":{"three":"./js/vendor/three.module.min.js"}}</script>
+<script type="module" src="js/gallery.js"></script>
+</body>
+</html>
