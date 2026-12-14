@@ -17,12 +17,24 @@
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body data-page="red">
-<nav class="nav" id="nav" aria-label="주 메뉴">
-  <a class="mark" href="index.html">KANG BOHYUN<i>.</i></a>
-  <button class="menu" type="button" id="menu" aria-label="메뉴" aria-expanded="false">☰</button>
-  <ul><li><a href="works.html" aria-current=page>작업</a></li><li><a href="archive.html">아카이브</a></li><li><a href="gallery.html">3D 전시실</a></li><li><a href="writing.html">글</a></li><li><a href="about.html">소개</a></li></ul>
-  <a class="lang" href="en/red.html" hreflang="en">EN</a>
-</nav>
+<div class="corners" id="nav">
+  <a class="c c-tl mark" href="index.html">KANG BOHYUN<i>.</i></a>
+  <div class="c c-tr"><a class="lang" href="en/red.html" hreflang="en">EN</a><button class="menu" type="button" id="menu" aria-expanded="false" aria-controls="cmenu">목록</button></div>
+  <div class="c c-bl" aria-hidden="true"><span id="cpage">빨강 해체</span><span class="cbar"><i id="cprog"></i></span><span id="cred"></span></div>
+  <nav class="c c-br" aria-label="주 메뉴"><a href="works.html" aria-current=page>작업</a><a href="archive.html">아카이브</a><a href="gallery.html">3D 전시실</a><a href="writing.html">글</a><a href="about.html">소개</a></nav>
+</div>
+<div class="cmenu" id="cmenu" hidden>
+  <div class="cm-in">
+    <nav aria-label="전체 목록"><ul class="cm-big"><li><a href="index.html"><span>홈</span></a></li><li><a href="works.html"><span>작업</span></a></li><li><a href="archive.html"><span>아카이브</span></a></li><li><a href="gallery.html"><span>3D 전시실</span></a></li><li><a href="writing.html"><span>글</span></a></li><li><a href="about.html"><span>소개</span></a></li></ul></nav>
+    <div><div class="k">케이스 스터디</div><ul class="cm-cases"><li><a href="red.html" aria-current=page>빨강 해체<time>2024.2</time></a></li><li><a href="registered.html">저작권 등록 4점<time>2024.1 – 3</time></a></li><li><a href="platform.html">플랫폼 연작<time>2023.9 – 11</time></a></li><li><a href="installations.html">설치 네 점<time>2024 스케치 · 2026 렌더</time></a></li><li><a href="virtual-artists.html">가상의 작가 두 사람<time>2023.6 – 2024.2</time></a></li><li><a href="archive.html">17,000장<time>2022.12 – 2025.11</time></a></li></ul></div>
+    <div class="cm-opts">
+      <button type="button" class="chip" id="dskBtn">바탕화면 모드</button>
+      <button type="button" class="chip" id="redReset">쌓인 빨강 지우기</button>
+      <p class="k" id="redTxt"></p>
+    </div>
+    <button class="round cm-x" type="button" id="menuX" aria-label="닫기">✕</button>
+  </div>
+</div>
 <main>
 <header class="chero"><video src="vid/red_canvas.mp4#t=36" poster="vid/red_canvas_end.jpg" muted playsinline autoplay aria-hidden="true"></video><div class="wrap"><div class="k">CASE 01 · 2024.2</div><h1>빨강 해체<br>(강보현의 빨강)</h1></div></header>
 <section class="band"><div class="wrap"><p class="lead rv">빨강을 200번 생성했다. 이미지가 나올 때마다 떠오르는 말을 손 가는 대로 적었다. 생성된 빨강은 포토샵에서 2% 투명도로 한 화면 위에 계속 쌓였다. 흰 화면은 아주 천천히 빨개졌다.</p><dl class="meta"><div><dt>기간</dt><dd>2024.2.15 – 24</dd></div><div><dt>도구</dt><dd>Stable Diffusion · Photoshop</dd></div><div><dt>생성</dt><dd><b>200</b></dd></div><div><dt>투명도</dt><dd><b>2%</b></dd></div><div><dt>받아 적은 말</dt><dd><b id="wcount">177</b></dd></div><div><dt>녹화</dt><dd>53분 + 67분</dd></div></dl></div></section>
@@ -34,6 +46,18 @@
     <div><div class="vbox"><video id="rv" src="vid/red_0224.mp4" poster="vid/red_0224.jpg" muted playsinline preload="metadata" controls></video></div>
       <div class="vbar"><span>2024.02.24 · Photoshop + Stable Diffusion</span><span>생성 <b id="rn">0</b> / 200</span></div></div>
     <div class="log" id="log" aria-label="자동기술 기록"><h3 id="loghead"></h3><ol id="logl"></ol></div>
+  </div>
+</div></section>
+<section class="band" id="make" style="padding-top:0"><div class="wrap">
+  <div class="k">직접 해 보기</div><h2 class="h2" style="margin-top:12px">200번, 직접 쌓아 보기</h2>
+  <p class="lead" style="margin-top:18px">누를 때마다 빨강 하나가 생성되고, 흰 화면 위에 2% 투명도로 쌓인다. 그날 받아 적은 말도 하나씩 따라온다.</p>
+  <div class="mkw">
+    <canvas id="mk" width="512" height="512" aria-label="빨강이 쌓이는 화면"></canvas>
+    <div class="mkc"><div class="mkn"><b id="mkn">0</b><span>/ 200</span></div>
+      <div class="mkb"><button class="btn fill" type="button" id="mk1">빨강 하나</button><button class="btn" type="button" id="mk10">열 번</button><button class="btn" type="button" id="mkauto">자동</button><button class="btn" type="button" id="mkr">처음부터</button></div>
+      <div class="mkpv"><canvas id="mkp" width="96" height="96" aria-hidden="true"></canvas><span class="k">방금 생성된 빨강</span></div>
+      <ol class="mkl" id="mkw" aria-live="polite"></ol>
+      <p class="mke" id="mkend" hidden>태양만세.</p></div>
   </div>
 </div></section>
 <section class="aph"><p class="rv">흰 화면은 <em>200번째에도</em> 완전한 빨강이 되지 않았다.</p></section>
@@ -58,6 +82,8 @@
 </footer>
 <dialog id="lb" aria-label="크게 보기"><div class="lb"><button class="x" type="button" id="lbX" aria-label="닫기">✕</button><img id="lbI" alt=""><h3 id="lbT"></h3><p id="lbP"></p></div></dialog>
 <div class="sun" id="sun" aria-hidden="true"></div>
+<div class="redacc" id="redacc" aria-hidden="true"></div>
+<canvas class="nz" id="nz" aria-hidden="true"></canvas>
 <script src="js/site.js"></script>
 </body>
 </html>

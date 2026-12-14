@@ -17,17 +17,33 @@
 <link rel="stylesheet" href="../css/site.css">
 </head>
 <body data-page="works">
-<nav class="nav" id="nav" aria-label="Main">
-  <a class="mark" href="index.html">KANG BOHYUN<i>.</i></a>
-  <button class="menu" type="button" id="menu" aria-label="Menu" aria-expanded="false">☰</button>
-  <ul><li><a href="works.html" aria-current=page>Works</a></li><li><a href="archive.html">Archive</a></li><li><a href="gallery.html">3D Gallery</a></li><li><a href="writing.html">Writing</a></li><li><a href="about.html">About</a></li></ul>
-  <a class="lang" href="../works.html" hreflang="ko">KO</a>
-</nav>
+<div class="corners" id="nav">
+  <a class="c c-tl mark" href="index.html">KANG BOHYUN<i>.</i></a>
+  <div class="c c-tr"><a class="lang" href="../works.html" hreflang="ko">KO</a><button class="menu" type="button" id="menu" aria-expanded="false" aria-controls="cmenu">Index</button></div>
+  <div class="c c-bl" aria-hidden="true"><span id="cpage">Works</span><span class="cbar"><i id="cprog"></i></span><span id="cred"></span></div>
+  <nav class="c c-br" aria-label="Main"><a href="works.html" aria-current=page>Works</a><a href="archive.html">Archive</a><a href="gallery.html">3D Gallery</a><a href="writing.html">Writing</a><a href="about.html">About</a></nav>
+</div>
+<div class="cmenu" id="cmenu" hidden>
+  <div class="cm-in">
+    <nav aria-label="Index"><ul class="cm-big"><li><a href="index.html"><span>Home</span></a></li><li><a href="works.html" aria-current=page><span>Works</span></a></li><li><a href="archive.html"><span>Archive</span></a></li><li><a href="gallery.html"><span>3D Gallery</span></a></li><li><a href="writing.html"><span>Writing</span></a></li><li><a href="about.html"><span>About</span></a></li></ul></nav>
+    <div><div class="k">Case studies</div><ul class="cm-cases"><li><a href="red.html">Red Deconstruction<time>2024.2</time></a></li><li><a href="registered.html">Four Registrations<time>2024.1 – 3</time></a></li><li><a href="platform.html">Platform Series<time>2023.9 – 11</time></a></li><li><a href="installations.html">Four Installations<time>2024 스케치 · 2026 렌더</time></a></li><li><a href="virtual-artists.html">Two Virtual Artists<time>2023.6 – 2024.2</time></a></li><li><a href="archive.html">17,000 Images<time>2022.12 – 2025.11</time></a></li></ul></div>
+    <div class="cm-opts">
+      <button type="button" class="chip" id="dskBtn">Desktop mode</button>
+      <button type="button" class="chip" id="redReset">Clear the red</button>
+      <p class="k" id="redTxt"></p>
+    </div>
+    <button class="round cm-x" type="button" id="menuX" aria-label="Close">✕</button>
+  </div>
+</div>
 <main>
 <section class="band" style="padding-top:140px"><div class="wrap">
   <div class="k">Works</div>
   <h1 class="h2" style="margin-top:14px">All works <span class="wtot"><b id="wtotal">—</b></span></h1>
   <p class="lead" style="margin-top:20px">Twelve groups. Each bar is the span of a series; click one to go to it. The red line is October 2024, the break with generative AI art.</p>
+</div>
+<div class="curve"><div class="cv" id="cv" style="--cw:170px"><div class="cvr" id="cvr"></div></div>
+  <div class="wrap cvbar"><span class="k">Curved screen · drag to turn, click to open</span><span style="display:flex;gap:8px"><button class="round" type="button" id="cvL" aria-label="Turn left">←</button><button class="round" type="button" id="cvR" aria-label="Turn right">→</button></span></div></div>
+<div class="wrap">
   <div class="gantt" id="gantt" role="navigation" aria-label="Series timeline"></div>
 </div></section>
 <div class="wrap" id="series"></div>
@@ -41,6 +57,8 @@
 </footer>
 <dialog id="lb" aria-label="Enlarged view"><div class="lb"><button class="x" type="button" id="lbX" aria-label="Close">✕</button><img id="lbI" alt=""><h3 id="lbT"></h3><p id="lbP"></p></div></dialog>
 <div class="sun" id="sun" aria-hidden="true"></div>
+<div class="redacc" id="redacc" aria-hidden="true"></div>
+<canvas class="nz" id="nz" aria-hidden="true"></canvas>
 <script src="../js/site.js"></script>
 </body>
 </html>

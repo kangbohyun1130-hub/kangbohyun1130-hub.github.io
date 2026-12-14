@@ -17,19 +17,31 @@
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body data-page="gallery">
-<nav class="nav" id="nav" aria-label="주 메뉴">
-  <a class="mark" href="index.html">KANG BOHYUN<i>.</i></a>
-  <button class="menu" type="button" id="menu" aria-label="메뉴" aria-expanded="false">☰</button>
-  <ul><li><a href="works.html">작업</a></li><li><a href="archive.html">아카이브</a></li><li><a href="gallery.html" aria-current=page>3D 전시실</a></li><li><a href="writing.html">글</a></li><li><a href="about.html">소개</a></li></ul>
-  <a class="lang" href="en/gallery.html" hreflang="en">EN</a>
-</nav>
+<div class="corners" id="nav">
+  <a class="c c-tl mark" href="index.html">KANG BOHYUN<i>.</i></a>
+  <div class="c c-tr"><a class="lang" href="en/gallery.html" hreflang="en">EN</a><button class="menu" type="button" id="menu" aria-expanded="false" aria-controls="cmenu">목록</button></div>
+  <div class="c c-bl" aria-hidden="true"><span id="cpage">3D 전시실</span><span class="cbar"><i id="cprog"></i></span><span id="cred"></span></div>
+  <nav class="c c-br" aria-label="주 메뉴"><a href="works.html">작업</a><a href="archive.html">아카이브</a><a href="gallery.html" aria-current=page>3D 전시실</a><a href="writing.html">글</a><a href="about.html">소개</a></nav>
+</div>
+<div class="cmenu" id="cmenu" hidden>
+  <div class="cm-in">
+    <nav aria-label="전체 목록"><ul class="cm-big"><li><a href="index.html"><span>홈</span></a></li><li><a href="works.html"><span>작업</span></a></li><li><a href="archive.html"><span>아카이브</span></a></li><li><a href="gallery.html" aria-current=page><span>3D 전시실</span></a></li><li><a href="writing.html"><span>글</span></a></li><li><a href="about.html"><span>소개</span></a></li></ul></nav>
+    <div><div class="k">케이스 스터디</div><ul class="cm-cases"><li><a href="red.html">빨강 해체<time>2024.2</time></a></li><li><a href="registered.html">저작권 등록 4점<time>2024.1 – 3</time></a></li><li><a href="platform.html">플랫폼 연작<time>2023.9 – 11</time></a></li><li><a href="installations.html">설치 네 점<time>2024 스케치 · 2026 렌더</time></a></li><li><a href="virtual-artists.html">가상의 작가 두 사람<time>2023.6 – 2024.2</time></a></li><li><a href="archive.html">17,000장<time>2022.12 – 2025.11</time></a></li></ul></div>
+    <div class="cm-opts">
+      <button type="button" class="chip" id="dskBtn">바탕화면 모드</button>
+      <button type="button" class="chip" id="redReset">쌓인 빨강 지우기</button>
+      <p class="k" id="redTxt"></p>
+    </div>
+    <button class="round cm-x" type="button" id="menuX" aria-label="닫기">✕</button>
+  </div>
+</div>
 <main>
 <section id="g3" style="position:relative;height:100svh;background:#000;overflow:hidden">
   <canvas id="gc" style="display:block;width:100%;height:100%;touch-action:none" aria-label="3D 전시실"></canvas>
   <div id="gload" style="position:absolute;inset:0;display:grid;place-items:center;background:#0a0a0a;z-index:5"><div style="text-align:center"><div class="big" style="font-size:clamp(48px,9vw,120px)" id="gpct">0%</div><p class="k" style="margin-top:14px">전시실을 짓는 중</p></div></div>
-  <div style="position:absolute;left:max(18px,4vw);top:84px;z-index:4;pointer-events:none"><h1 class="h3" style="color:#fff">3D 전시실</h1><p class="k" style="margin-top:6px;max-width:26em">끌어서 둘러보고, 스크롤·방향키·WASD로 걷는다. 작품을 누르면 그 앞으로 간다.</p></div>
-  <div id="ginfo" style="position:absolute;left:max(18px,4vw);bottom:28px;z-index:4;max-width:min(440px,calc(100% - 140px));background:rgba(10,10,10,.86);padding:18px 20px;border-left:2px solid var(--sun)" aria-live="polite"><div class="k" id="giK"></div><h2 class="h3" id="giT" style="margin:6px 0 8px;font-size:22px"></h2><p id="giP" style="font-size:14px;line-height:1.7;color:#cfc9bd"></p><a id="giA" class="k" style="display:inline-block;margin-top:10px;color:var(--sun)" href="#"></a></div>
-  <div style="position:absolute;right:max(18px,4vw);bottom:28px;z-index:4;display:flex;gap:8px"><button class="round" type="button" id="gPrev" aria-label="이전 작품" style="background:#0a0a0a">←</button><button class="round" type="button" id="gNext" aria-label="다음 작품" style="background:#0a0a0a">→</button></div>
+  <div style="position:absolute;left:max(18px,4vw);top:84px;z-index:4;pointer-events:none"><h1 class="h3" style="color:#fff">3D 전시실</h1><p class="k" style="margin-top:6px;max-width:28em">방 네 개. 들어오면 자동으로 걷는다. 끌어서 둘러보고, 스크롤·방향키·WASD로 걸으면 멈춘다. 작품을 누르면 그 앞으로 간다.</p></div>
+  <div id="ginfo" style="position:absolute;left:max(18px,4vw);bottom:56px;z-index:4;max-width:min(440px,calc(100% - 140px));background:rgba(10,10,10,.86);padding:18px 20px;border-left:2px solid var(--sun)" aria-live="polite"><div class="k" id="giK"></div><h2 class="h3" id="giT" style="margin:6px 0 8px;font-size:22px"></h2><p id="giP" style="font-size:14px;line-height:1.7;color:#cfc9bd"></p><a id="giA" class="k" style="display:inline-block;margin-top:10px;color:var(--sun)" href="#"></a></div>
+  <div style="position:absolute;right:max(18px,4vw);bottom:56px;z-index:4;display:flex;gap:8px;align-items:center"><button class="btn" type="button" id="gTour" aria-pressed="false" style="background:#0a0a0a">자동 산책</button><button class="round" type="button" id="gPrev" aria-label="이전 작품" style="background:#0a0a0a">←</button><button class="round" type="button" id="gNext" aria-label="다음 작품" style="background:#0a0a0a">→</button></div>
 </section>
 </main>
 <footer>
@@ -39,6 +51,8 @@
 </footer>
 <dialog id="lb" aria-label="크게 보기"><div class="lb"><button class="x" type="button" id="lbX" aria-label="닫기">✕</button><img id="lbI" alt=""><h3 id="lbT"></h3><p id="lbP"></p></div></dialog>
 <div class="sun" id="sun" aria-hidden="true"></div>
+<div class="redacc" id="redacc" aria-hidden="true"></div>
+<canvas class="nz" id="nz" aria-hidden="true"></canvas>
 <script src="js/site.js"></script><script type="importmap">{"imports":{"three":"./js/vendor/three.module.min.js"}}</script>
 <script type="module" src="js/gallery.js"></script>
 </body>

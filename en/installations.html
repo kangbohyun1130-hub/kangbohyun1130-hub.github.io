@@ -17,38 +17,28 @@
 <link rel="stylesheet" href="../css/site.css">
 </head>
 <body data-page="installations">
-<nav class="nav" id="nav" aria-label="Main">
-  <a class="mark" href="index.html">KANG BOHYUN<i>.</i></a>
-  <button class="menu" type="button" id="menu" aria-label="Menu" aria-expanded="false">☰</button>
-  <ul><li><a href="works.html" aria-current=page>Works</a></li><li><a href="archive.html">Archive</a></li><li><a href="gallery.html">3D Gallery</a></li><li><a href="writing.html">Writing</a></li><li><a href="about.html">About</a></li></ul>
-  <a class="lang" href="../installations.html" hreflang="ko">KO</a>
-</nav>
+<div class="corners" id="nav">
+  <a class="c c-tl mark" href="index.html">KANG BOHYUN<i>.</i></a>
+  <div class="c c-tr"><a class="lang" href="../installations.html" hreflang="ko">KO</a><button class="menu" type="button" id="menu" aria-expanded="false" aria-controls="cmenu">Index</button></div>
+  <div class="c c-bl" aria-hidden="true"><span id="cpage">Four Installations</span><span class="cbar"><i id="cprog"></i></span><span id="cred"></span></div>
+  <nav class="c c-br" aria-label="Main"><a href="works.html" aria-current=page>Works</a><a href="archive.html">Archive</a><a href="gallery.html">3D Gallery</a><a href="writing.html">Writing</a><a href="about.html">About</a></nav>
+</div>
+<div class="cmenu" id="cmenu" hidden>
+  <div class="cm-in">
+    <nav aria-label="Index"><ul class="cm-big"><li><a href="index.html"><span>Home</span></a></li><li><a href="works.html"><span>Works</span></a></li><li><a href="archive.html"><span>Archive</span></a></li><li><a href="gallery.html"><span>3D Gallery</span></a></li><li><a href="writing.html"><span>Writing</span></a></li><li><a href="about.html"><span>About</span></a></li></ul></nav>
+    <div><div class="k">Case studies</div><ul class="cm-cases"><li><a href="red.html">Red Deconstruction<time>2024.2</time></a></li><li><a href="registered.html">Four Registrations<time>2024.1 – 3</time></a></li><li><a href="platform.html">Platform Series<time>2023.9 – 11</time></a></li><li><a href="installations.html" aria-current=page>Four Installations<time>2024 스케치 · 2026 렌더</time></a></li><li><a href="virtual-artists.html">Two Virtual Artists<time>2023.6 – 2024.2</time></a></li><li><a href="archive.html">17,000 Images<time>2022.12 – 2025.11</time></a></li></ul></div>
+    <div class="cm-opts">
+      <button type="button" class="chip" id="dskBtn">Desktop mode</button>
+      <button type="button" class="chip" id="redReset">Clear the red</button>
+      <p class="k" id="redTxt"></p>
+    </div>
+    <button class="round cm-x" type="button" id="menuX" aria-label="Close">✕</button>
+  </div>
+</div>
 <main>
 <header class="chero"><video src="../vid/stake.mp4" poster="../vid/stake.jpg" muted playsinline loop autoplay aria-hidden="true"></video><div class="wrap"><div class="k">CASE 04 · 2024 → 2026</div><h1>Four Installations</h1></div></header>
 <section class="band"><div class="wrap"><p class="lead rv">Four installations, sketched around the 2024 conference: Concrete, Iron Stakes, Bells; Shaman; Butt; and Archetype, born of the hundred reds. In November 2026 they became 3D models and Blender renders. The critique of AI was written separately, as the book Post AI.</p><dl class="meta"><div><dt>Sketched</dt><dd>around the 2024 conference</dd></div><div><dt>Rendered</dt><dd>2026.11 · Blender</dd></div><div><dt>Works</dt><dd><b>4</b></dd></div><div><dt>Critique</dt><dd>separately, in Post AI</dd></div></dl></div></section>
-<section class="work" id="stake"><div class="wrap split">
-  <figure><video src="../vid/stake.mp4" poster="../vid/stake.jpg" muted playsinline loop controls preload="none" style="aspect-ratio:4/5;object-fit:cover"></video><figcaption>3D render, 9 s</figcaption></figure>
-  <div><div class="k">2024 · 2026.11</div><h3>Concrete, Iron Stakes, Bells</h3><div class="m">Concrete, 16 rusted iron stakes, red thread, bells, paper</div>
-  <p class="txt">Sixteen rusted iron stakes driven into a block of concrete. From each, a bell and a sheet of paper hang on red thread. The paper is dense with letters.</p>
-  <img src="../img/stake_close.jpg" alt="A bell and paper hanging from a stake" loading="lazy" style="margin-top:22px;width:60%"></div>
-</div></section>
-<section class="work" id="shaman"><div class="wrap">
-  <div class="k">2024 · 2026.11</div><h3>Shaman / 呪術師</h3><div class="m">Performance installation · hemp, 3 speakers, paint-filled vinyl, camera, diffusion model, monitor</div>
-  <p class="txt">The shaman's blade tears a vinyl sack of paint. Paint spatters to a warped gut ritual and gathers on the hemp floor. On a monitor, a diffusion model turns the camera feed into images of "gods". A shaman who receives the god with her body; a machine that receives it as statistics.</p>
-  <div class="car" id="car" tabindex="0"><figure><img src="../img/s1_wide.jpg" alt="" loading="lazy"><figcaption>Wide. Hongdae Red Road square at night.</figcaption></figure><figure><img src="../img/s2_close.jpg" alt="" loading="lazy"><figcaption>The blade tears the paint-filled vinyl.</figcaption></figure><figure><img src="../img/s3_top.jpg" alt="" loading="lazy"><figcaption>From above: paint gathers on hemp.</figcaption></figure><figure><img src="../img/s4_monitor.jpg" alt="" loading="lazy"><figcaption>On the monitor, a diffusion model turns the feed into "gods".</figcaption></figure><figure><img src="../img/s5_trance.jpg" alt="" loading="lazy"><figcaption>Trance to a warped gut ritual.</figcaption></figure><figure><img src="../img/s6_crane.jpg" alt="" loading="lazy"><figcaption>Crane shot. 90-second Blender render.</figcaption></figure></div>
-  <div class="carbar"><span>Six renders</span><span style="display:flex;gap:8px"><button class="round" type="button" id="cPrev" aria-label="Previous">←</button><button class="round" type="button" id="cNext" aria-label="Next">→</button></span></div>
-</div></section>
-<section class="work" id="butt"><div class="wrap split rev">
-  <figure><img src="../img/a1_butt.jpg" alt="A portrait on a brick wall and a mannequin behind it" loading="lazy"></figure>
-  <div><div class="k">2024 · 2026.11</div><h3>Butt</h3><div class="m">AI portrait, LLM, mannequin, brick wall 2.4 × 1.2 m</div>
-  <p class="txt">A moustached Mona Lisa portrait, driven by an LLM, describes the buttocks behind the wall without pause. When the safety filter trips, it apologises and starts over. An homage to Duchamp's L.H.O.O.Q., conceived before any critique of AI.</p></div>
-</div></section>
-<section class="work" id="arch"><div class="wrap split">
-  <figure><img src="../img/a2_archetype.jpg" alt="A red square on a white wall" loading="lazy"></figure>
-  <div><div class="k">2024 · 2026.11</div><h3>Archetype [RED]</h3><div class="m">100 images composited into one, 1 m × 1 m</div>
-  <p class="txt">One color name, generated a hundred times, overlaid and hung as one sheet. What remains is not difference but the model's archetype of "red". The sketch note "Like gift [RED]" became a present tied with a red ribbon.</p>
-  <p style="margin-top:22px"><a class="btn" href="red.html">From Red Deconstruction →</a></p></div>
-</div></section>
+<section class="hwall " data-hw><div class="hw-pin"><div class="hw-head wrap"><div class="hwh2"><div><div class="k">Four installations</div><h2 class="h2" style="margin-top:10px">Sketched in 2024, rendered in 2026</h2></div><button class="btn snd" type="button" id="snd" aria-pressed="false">Sound on</button></div></div><div class="hw-track"><article class="hw-panel ip" id="stake"><figure><video src="../vid/stake.mp4" poster="../vid/stake.jpg" muted playsinline loop preload="none" class="ivid"></video></figure><div class="ip-t"><div class="k">2024 · 2026.11</div><h3>Concrete, Iron Stakes, Bells</h3><div class="m">Concrete, 16 rusted iron stakes, red thread, bells, paper</div><p class="txt">Sixteen rusted iron stakes driven into a block of concrete. From each, a bell and a sheet of paper hang on red thread. The paper is dense with letters.</p><button type="button" class="ith one" data-f="../img/stake_close.jpg" data-t="Concrete, Iron Stakes, Bells" data-p=""><img src="../img/stake_close.jpg" alt="A bell and paper hanging from a stake" loading="lazy"></button></div></article><article class="hw-panel ip" id="shaman"><figure><img src="../img/s1_wide.jpg" alt="Wide view of the installation in a square at night" loading="lazy"></figure><div class="ip-t"><div class="k">2024 · 2026.11</div><h3>Shaman / 呪術師</h3><div class="m">Performance installation · hemp, 3 speakers, paint-filled vinyl, camera, diffusion model, monitor</div><p class="txt">The shaman's blade tears a vinyl sack of paint. Paint spatters to a warped gut ritual and gathers on the hemp floor. On a monitor, a diffusion model turns the camera feed into images of gods. A shaman who receives the god with her body; a machine that receives it as statistics.</p><div class="iths"><button type="button" class="ith" data-f="../img/s1_wide.jpg" data-t="Shaman / 呪術師" data-p="Wide. Hongdae Red Road square at night."><img src="../img/s1_wide.jpg" alt="Wide. Hongdae Red Road square at night." loading="lazy"></button><button type="button" class="ith" data-f="../img/s2_close.jpg" data-t="Shaman / 呪術師" data-p="The blade tears the paint-filled vinyl."><img src="../img/s2_close.jpg" alt="The blade tears the paint-filled vinyl." loading="lazy"></button><button type="button" class="ith" data-f="../img/s3_top.jpg" data-t="Shaman / 呪術師" data-p="From above: paint gathers on hemp."><img src="../img/s3_top.jpg" alt="From above: paint gathers on hemp." loading="lazy"></button><button type="button" class="ith" data-f="../img/s4_monitor.jpg" data-t="Shaman / 呪術師" data-p="On the monitor, a diffusion model turns the feed into &quot;gods&quot;."><img src="../img/s4_monitor.jpg" alt="On the monitor, a diffusion model turns the feed into &quot;gods&quot;." loading="lazy"></button><button type="button" class="ith" data-f="../img/s5_trance.jpg" data-t="Shaman / 呪術師" data-p="Trance to a warped gut ritual."><img src="../img/s5_trance.jpg" alt="Trance to a warped gut ritual." loading="lazy"></button><button type="button" class="ith" data-f="../img/s6_crane.jpg" data-t="Shaman / 呪術師" data-p="Crane shot. 90-second Blender render."><img src="../img/s6_crane.jpg" alt="Crane shot. 90-second Blender render." loading="lazy"></button></div></div></article><article class="hw-panel ip" id="butt"><figure><img src="../img/a1_butt.jpg" alt="A portrait on a brick wall and a mannequin behind it" loading="lazy"></figure><div class="ip-t"><div class="k">2024 · 2026.11</div><h3>Butt</h3><div class="m">AI portrait, LLM, mannequin, brick wall 2.4 × 1.2 m</div><p class="txt">A moustached Mona Lisa portrait, driven by an LLM, describes the buttocks behind the wall without pause. When the safety filter trips, it apologises and starts over. An homage to Duchamp's L.H.O.O.Q., conceived before any critique of AI.</p></div></article><article class="hw-panel ip" id="arch"><figure><img src="../img/a2_archetype.jpg" alt="A red square on a white wall" loading="lazy"></figure><div class="ip-t"><div class="k">2024 · 2026.11</div><h3>Archetype [RED]</h3><div class="m">100 images composited into one, 1 m × 1 m</div><p class="txt">One color name, generated a hundred times, overlaid and hung as one sheet. What remains is not difference but the model's archetype of red. The sketch note Like gift [RED] became a present tied with a red ribbon.</p><p style="margin-top:18px"><a class="btn" href="red.html">From Red Deconstruction →</a></p></div></article></div><div class="hw-bar wrap"><span class="k">Scroll to move sideways</span><i><b></b></i></div></div></section>
 <a class="next" href="virtual-artists.html"><div class="k">Next case — 2023.6 – 2024.2</div><h2>Two Virtual Artists →</h2></a>
 </main>
 <footer>
@@ -58,6 +48,8 @@
 </footer>
 <dialog id="lb" aria-label="Enlarged view"><div class="lb"><button class="x" type="button" id="lbX" aria-label="Close">✕</button><img id="lbI" alt=""><h3 id="lbT"></h3><p id="lbP"></p></div></dialog>
 <div class="sun" id="sun" aria-hidden="true"></div>
+<div class="redacc" id="redacc" aria-hidden="true"></div>
+<canvas class="nz" id="nz" aria-hidden="true"></canvas>
 <script src="../js/site.js"></script>
 </body>
 </html>
